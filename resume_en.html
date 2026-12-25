@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Napat Ratsamee — Resume</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    html, body {
+      background: #f4f4f5;
+      color: #111111;
+      font-family: 'Segoe UI', 'Calibri', 'Noto Sans', Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .no-print {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #3f3f46;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f4f4f5;
+      padding: 3px;
+      border-radius: 5px;
+    }
+
+    .tab-group a {
+      background: transparent;
+      color: #3f3f46;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-group a:hover {
+      background: #e4e4e7;
+      color: #111111;
+    }
+
+    .tab-group a.active {
+      background: #111111;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .no-print button {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #d4d4d8;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .no-print button:hover {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    body.in-iframe .no-print {
+      display: none !important;
+    }
+
+    body.in-iframe .sheet {
+      margin-top: 12px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      margin: 14px auto 28px;
+      background: #ffffff;
+      padding: 10.5mm 14mm 8.5mm;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: #111111;
+      text-decoration: underline;
+      text-decoration-color: #b4b4b8;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-color: #111111;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #222222;
+    }
+
+    .header-main {
+      flex: 1;
+    }
+
+    .name {
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #111111;
+      line-height: 1.1;
+    }
+
+    .role-line {
+      font-size: 9.5pt;
+      color: #3f3f46;
+      margin-top: 4px;
+      line-height: 1.38;
+    }
+
+    .availability {
+      font-size: 8.8pt;
+      color: #52525b;
+      margin-top: 2px;
+    }
+
+    .contact-lines {
+      margin-top: 8px;
+      font-size: 8.7pt;
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    .sep {
+      color: #a1a1aa;
+      margin: 0 6px;
+    }
+
+    .photo {
+      width: 24mm;
+      height: 30.5mm;
+      border: 1px solid #d4d4d8;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 9.5px;
+    }
+
+    .section-title {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #111111;
+      border-bottom: 0.75px solid #d4d4d8;
+      padding-bottom: 2.5px;
+      margin-bottom: 5.5px;
+    }
+
+    /* Education */
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-size: 9.25pt;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .entry-meta {
+      font-size: 8.3pt;
+      color: #52525b;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 8.65pt;
+      color: #27272a;
+      margin-top: 1.5px;
+      line-height: 1.38;
+    }
+
+    .coursework {
+      font-size: 8.2pt;
+      color: #52525b;
+      margin-top: 2px;
+      line-height: 1.36;
+    }
+
+    /* Skills */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.35pt;
+      line-height: 1.36;
+    }
+
+    .skills-table td {
+      padding: 1.4px 0;
+      vertical-align: top;
+    }
+
+    .skills-table td.label {
+      width: 152px;
+      font-weight: 600;
+      color: #111111;
+      padding-right: 10px;
+      white-space: nowrap;
+    }
+
+    .skills-table td.val {
+      color: #333333;
+    }
+
+    /* Projects */
+    .project {
+      margin-bottom: 6.5px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .proj-role {
+      font-weight: 400;
+      color: #52525b;
+      font-size: 8.35pt;
+    }
+
+    .proj-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 8.05pt;
+      color: #666666;
+      margin-top: 1px;
+    }
+
+    .proj-links {
+      white-space: nowrap;
+      font-size: 8pt;
+    }
+
+    ul.clean-list {
+      margin-top: 2.5px;
+      padding-left: 15px;
+      font-size: 8.35pt;
+      line-height: 1.38;
+      color: #27272a;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 1.6px;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Certifications & Activities */
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 8.35pt;
+      line-height: 1.4;
+      color: #27272a;
+      margin-bottom: 2.6px;
+    }
+
+    .cert-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cert-name {
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .cert-date {
+      font-size: 8.1pt;
+      color: #666666;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 0.75px solid #e4e4e7;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.75pt;
+      color: #666666;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <nav class="tab-group" aria-label="Document switcher">
+      <a href="resume_th.html">เรซูเม่ (ไทย)</a>
+      <a href="resume_en.html" class="active">Resume (EN)</a>
+      <a href="portfolio.html">รวมผลงาน (Portfolio)</a>
+    </nav>
+    <button onclick="window.print()">พิมพ์ / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-main">
+        <h1 class="name">Napat Ratsamee</h1>
+        <div class="role-line">IT Support &nbsp;/&nbsp; Backend &amp; Web Development &nbsp;/&nbsp; Embedded &amp; IoT</div>
+        <div class="availability">Internship Availability: April 9 – Early June 2027 (2 Months)</div>
+        <div class="contact-lines">
+          <div>
+            <a href="tel:0634515137">063-451-5137</a>
+            <span class="sep">|</span>
+            <a href="mailto:napat6184@gmail.com">napat6184@gmail.com</a>
+            <span class="sep">|</span>
+            <a href="mailto:68030079@kmitl.ac.th">68030079@kmitl.ac.th</a>
+          </div>
+          <div>
+            KMITL, Lat Krabang, Bangkok
+            <span class="sep">|</span>
+            <a href="https://github.com/Shl35" target="_blank">github.com/Shl35</a>
+            <span class="sep">|</span>
+            Portfolio: <a href="https://shl35.github.io" target="_blank">shl35.github.io</a>
+          </div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="assets/profile.jpg" alt="Napat Ratsamee" />
+      </div>
+    </header>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="row-between">
+        <span class="entry-title">King Mongkut's Institute of Technology Ladkrabang (KMITL)</span>
+        <span class="entry-meta">2025 – Present (Expected 2029)</span>
+      </div>
+      <div class="entry-sub">
+        B.S.Ind.Ed. in Computer Technology, School of Industrial Education and Technology (SIET)<br />
+        Rising 3rd-Year (Completed 2nd Year) &nbsp;·&nbsp; GPAX: 3.29 / 4.00 (Latest term GPA: 3.50)
+      </div>
+      <div class="coursework">
+        Relevant coursework: Principle of Software Design &amp; Dev (A), Software Design &amp; Dev I &amp; II (B, A), Fun with Coding (A), Computer Networks (B+), Applications of Microcontrollers (B+), Computer Systems (B), Database Systems, Web Software Development, Information Assurance &amp; Security, Sensors &amp; Transducers.
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section">
+      <h2 class="section-title">Technical Skills</h2>
+      <table class="skills-table">
+        <tr>
+          <td class="label">Languages</td>
+          <td class="val">Python, JavaScript, TypeScript, C, C++, SQL, HTML5, CSS3</td>
+        </tr>
+        <tr>
+          <td class="label">Backend &amp; Web</td>
+          <td class="val">FastAPI, Flask, Node.js, Express.js, React 18, Tailwind CSS, Jinja2, REST APIs, Prisma ORM, SQLAlchemy</td>
+        </tr>
+        <tr>
+          <td class="label">Database &amp; Cloud</td>
+          <td class="val">Firebase Firestore &amp; Auth, PostgreSQL (Neon), SQLite, Render, Vercel</td>
+        </tr>
+        <tr>
+          <td class="label">IT Support, Net &amp; DevOps</td>
+          <td class="val">Docker, Docker Compose, Git, GitHub Actions (CI/CD), Nginx, Cisco Packet Tracer, Wireshark, OWASP Threat Dragon (STRIDE), SonarQube Cloud, Postman, Newman, Pytest, Vitest, Windows Troubleshooting</td>
+        </tr>
+        <tr>
+          <td class="label">Embedded &amp; IoT</td>
+          <td class="val">ESP32, ESP32-C6, ESP-IDF (v5.3/5.4), Arduino IDE, FreeRTOS Queue, DHT11, LDR, NTP, HTTP POST, Circuit Metrology</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">Food_Kub — Restaurant Ordering &amp; Split-Bill System <span class="proj-role">(Backend &amp; DevOps)</span></span>
+          <span class="entry-meta">Aug – Nov 2026</span>
+        </div>
+        <div class="proj-sub">
+          <span>Python, FastAPI, Jinja2, Firebase Firestore, GitHub Actions, Pytest, SonarQube Cloud, Render</span>
+          <span class="proj-links"><a href="https://github.com/Ice068/Food_Kub" target="_blank">github.com/Ice068/Food_Kub</a></span>
+        </div>
+        <ul class="clean-list">
+          <li>Split a monolith into separate FastAPI backend and Jinja2/httpx frontend services connected to Firebase Firestore with auto-seeding and cloud image storage (29+ commits).</li>
+          <li>Implemented multi-party split-bill checkout, kitchen order status sync, PromptPay QR payment API, and STRIDE threat modeling in OWASP Threat Dragon.</li>
+          <li>Configured GitHub Actions CI/CD to run 25+ pytest integration tests and SonarQube Cloud checks (resolved 25 reported issues) before auto-deploying to Render.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">Restaurant Management System (RMS v2) <span class="proj-role">(Full-Stack Deployment &amp; QA)</span></span>
+          <span class="entry-meta">May 2026</span>
+        </div>
+        <div class="proj-sub">
+          <span>React 18, TypeScript, Node.js 22, Express, Prisma, PostgreSQL (Neon), Vitest, Newman</span>
+          <span class="proj-links"><a href="https://github.com/Shl35/Restaurant-Management-System-Exam-2025" target="_blank">GitHub Repository</a></span>
+        </div>
+        <ul class="clean-list">
+          <li>Deployed a full-stack POS and menu management system with JWT authentication and role-based access control (Admin and Waiter).</li>
+          <li>Wrote test plans and executed unit tests (Vitest: 5/5 passed for payment change and RBAC logic) and API tests (Postman/Newman: 21/21 passed, 100%), including SQL injection checks.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">Barbershop Booking App &amp; Dockerized Web Stack <span class="proj-role">(Group 7 / Docker Labs)</span></span>
+          <span class="entry-meta">2025 – 2026</span>
+        </div>
+        <div class="proj-sub">
+          <span>Node.js, Express, Firebase, HTML/CSS/JS, Nginx, SQLite, Docker Compose</span>
+          <span class="proj-links">
+            <a href="https://github.com/Pootanapat/sdd-project-group7" target="_blank">Group 7</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/Shl35/booking-app-demo-2025" target="_blank">Docker Lab</a>
+          </span>
+        </div>
+        <ul class="clean-list">
+          <li>Built the Admin Dashboard module for a barbershop booking web app covering revenue summaries, queue approval, payment slip review, and member management.</li>
+          <li>Containerized a multi-service booking app (Nginx frontend, Node.js API, SQLite volume) using Docker and Docker Compose, and documented REST API workflows.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">ESP32 / ESP32-C6 IoT &amp; Sensor Systems</span>
+          <span class="entry-meta">Sep – Dec 2026</span>
+        </div>
+        <div class="proj-sub">
+          <span>C, ESP-IDF (v5.3/5.4), Arduino IDE, FreeRTOS Queue, Wi-Fi HTTP POST, DHT11, LDR, NTP</span>
+          <span class="proj-links">
+            <a href="https://github.com/Shl35/Week-02-SENSORS-AND-TRANSDUCERS" target="_blank">Sensors</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/Shl35/68030079-quiz1" target="_blank">ESP32 Quiz</a>
+          </span>
+        </div>
+        <ul class="clean-list">
+          <li>Built an ESP32 telemetry pipeline reading DHT11 and LDR sensors into a FreeRTOS Queue and sending JSON readings over Wi-Fi HTTP POST to a web dashboard, plus an NTP-synced web server (UTC+7).</li>
+          <li>Developed C firmware on ESP32-C6 with ESP-IDF (serial bring-up, GPIO8 RGB LED control) and conducted 5V-to-3V voltage divider metrology labs with a multimeter.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- CERTIFICATIONS & ACTIVITIES -->
+    <section class="section">
+      <h2 class="section-title">Certifications &amp; Activities</h2>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">IC3 Digital Literacy Certification — GS6 Level 3</span> (Certiport / Pearson VUE) — Score 750/1000 · <a href="https://verify.certiport.com" target="_blank">verify.certiport.com</a> (46CP-XMKa)
+        </div>
+        <span class="cert-date">May 2026</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">42 Bangkok (KMITL) — Discovery Piscine: Basic Web Development</span> — Reached Level 12.26 / 13.57
+        </div>
+        <span class="cert-date">Jun 2025</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">Department of Skill Development (Ministry of Labour)</span> — Microsoft PowerPoint Intermediate (3 hours)
+        </div>
+        <span class="cert-date">Jul 2026</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">Sports &amp; Activities:</span> Gold Medal in Petanque, Chalk Games 2025 (SIET KMITL Faculty Sports); Football
+        </div>
+        <span class="cert-date">2025</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Additional coursework: Python OOP/SOLID, Cisco Packet Tracer, Wireshark, OpenCV &amp; Pygame basics</span>
+      <span><a href="https://github.com/Shl35" target="_blank">github.com/Shl35</a></span>
+    </footer>
+  </main>
+  <script>if (window.self !== window.top) document.body.classList.add('in-iframe');</script>
+</body>
+</html>

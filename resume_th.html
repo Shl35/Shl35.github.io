@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>นายณภัทร รัศมี — เรซูเม่</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    html, body {
+      background: #f4f4f5;
+      color: #111111;
+      font-family: 'Leelawadee UI', 'Segoe UI', 'Tahoma', sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .no-print {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #3f3f46;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f4f4f5;
+      padding: 3px;
+      border-radius: 5px;
+    }
+
+    .tab-group a {
+      background: transparent;
+      color: #3f3f46;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-group a:hover {
+      background: #e4e4e7;
+      color: #111111;
+    }
+
+    .tab-group a.active {
+      background: #111111;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .no-print button {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #d4d4d8;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .no-print button:hover {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    body.in-iframe .no-print {
+      display: none !important;
+    }
+
+    body.in-iframe .sheet {
+      margin-top: 12px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      margin: 14px auto 28px;
+      background: #ffffff;
+      padding: 12.5mm 15mm 10.5mm;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: #111111;
+      text-decoration: underline;
+      text-decoration-color: #b4b4b8;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-color: #111111;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #222222;
+    }
+
+    .header-main {
+      flex: 1;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .name {
+      font-size: 19.5pt;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.15;
+    }
+
+    .name-en {
+      font-size: 11pt;
+      font-weight: 400;
+      color: #666666;
+    }
+
+    .role-line {
+      font-size: 9.2pt;
+      color: #3f3f46;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .availability {
+      font-size: 8.6pt;
+      color: #52525b;
+      margin-top: 2px;
+    }
+
+    .contact-lines {
+      margin-top: 7px;
+      font-size: 8.5pt;
+      color: #333333;
+      line-height: 1.54;
+    }
+
+    .sep {
+      color: #a1a1aa;
+      margin: 0 6px;
+    }
+
+    .photo {
+      width: 24mm;
+      height: 30.5mm;
+      border: 1px solid #d4d4d8;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 11.5px;
+    }
+
+    .section-title {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #111111;
+      border-bottom: 0.75px solid #d4d4d8;
+      padding-bottom: 2.5px;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .entry-meta {
+      font-size: 8.2pt;
+      color: #52525b;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 8.7pt;
+      color: #27272a;
+      margin-top: 2px;
+      line-height: 1.46;
+    }
+
+    .coursework {
+      font-size: 8.25pt;
+      color: #52525b;
+      margin-top: 2.5px;
+      line-height: 1.44;
+    }
+
+    /* Skills */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.45pt;
+      line-height: 1.45;
+    }
+
+    .skills-table td {
+      padding: 1.6px 0;
+      vertical-align: top;
+    }
+
+    .skills-table td.label {
+      width: 162px;
+      font-weight: 600;
+      color: #111111;
+      padding-right: 10px;
+      white-space: nowrap;
+    }
+
+    .skills-table td.val {
+      color: #333333;
+    }
+
+    /* Projects */
+    .project {
+      margin-bottom: 8px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .proj-role {
+      font-weight: 400;
+      color: #52525b;
+      font-size: 8.3pt;
+    }
+
+    .proj-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 8pt;
+      color: #666666;
+      margin-top: 1px;
+    }
+
+    .proj-links {
+      white-space: nowrap;
+      font-size: 8pt;
+    }
+
+    ul.clean-list {
+      margin-top: 3px;
+      padding-left: 15px;
+      font-size: 8.4pt;
+      line-height: 1.46;
+      color: #27272a;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 2px;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Certifications & Activities */
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 8.45pt;
+      line-height: 1.48;
+      color: #27272a;
+      margin-bottom: 3px;
+    }
+
+    .cert-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cert-name {
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .cert-date {
+      font-size: 8pt;
+      color: #666666;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 0.75px solid #e4e4e7;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      color: #666666;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <nav class="tab-group" aria-label="สลับเอกสาร">
+      <a href="resume_th.html" class="active">เรซูเม่ (ไทย)</a>
+      <a href="resume_en.html">Resume (EN)</a>
+      <a href="portfolio.html">รวมผลงาน (Portfolio)</a>
+    </nav>
+    <button onclick="window.print()">พิมพ์ / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-main">
+        <div class="name-row">
+          <h1 class="name">นายณภัทร รัศมี</h1>
+          <span class="name-en">Napat Ratsamee</span>
+        </div>
+        <div class="role-line">IT Support &nbsp;/&nbsp; Backend &amp; Web Development &nbsp;/&nbsp; Embedded &amp; IoT</div>
+        <div class="availability">ช่วงเวลาฝึกงาน: 9–10 เมษายน – ต้นมิถุนายน 2570 (ระยะเวลาประมาณ 2 เดือน)</div>
+        <div class="contact-lines">
+          <div>
+            <a href="tel:0634515137">063-451-5137</a>
+            <span class="sep">|</span>
+            <a href="mailto:napat6184@gmail.com">napat6184@gmail.com</a>
+            <span class="sep">|</span>
+            <a href="mailto:68030079@kmitl.ac.th">68030079@kmitl.ac.th</a>
+          </div>
+          <div>
+            สจล. (ลาดกระบัง), กรุงเทพฯ
+            <span class="sep">|</span>
+            <a href="https://github.com/Shl35" target="_blank">github.com/Shl35</a>
+            <span class="sep">|</span>
+            Portfolio: <a href="https://shl35.github.io" target="_blank">shl35.github.io</a>
+          </div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="assets/profile.jpg" alt="นายณภัทร รัศมี" />
+      </div>
+    </header>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">การศึกษา</h2>
+      <div class="row-between">
+        <span class="entry-title">สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (สจล.)</span>
+        <span class="entry-meta">พ.ศ. 2568 – ปัจจุบัน (คาดว่าจบ 2572)</span>
+      </div>
+      <div class="entry-sub">
+        ครุศาสตร์อุตสาหกรรมและเทคโนโลยีบัณฑิต (ค.อ.บ.) สาขาวิชาเทคโนโลยีคอมพิวเตอร์<br />
+        จบชั้นปีที่ 2 กำลังจะขึ้นชั้นปีที่ 3 &nbsp;·&nbsp; GPAX: 3.29 / 4.00 (เทอมล่าสุด 3.50)
+      </div>
+      <div class="coursework">
+        รายวิชาที่เกี่ยวข้อง: หลักการออกแบบและพัฒนาซอฟต์แวร์ (A), การออกแบบและพัฒนาซอฟต์แวร์ 1–2 (B, A), Fun with Coding (A), เครือข่ายคอมพิวเตอร์ (B+), การประยุกต์ใช้งานไมโครคอนโทรลเลอร์ (B+), ระบบคอมพิวเตอร์ (B), ระบบฐานข้อมูล, การพัฒนาเว็บซอฟต์แวร์, ความมั่นคงปลอดภัยสารสนเทศ, เซนเซอร์และทรานสดิวเซอร์
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section">
+      <h2 class="section-title">ทักษะด้านเทคนิค</h2>
+      <table class="skills-table">
+        <tr>
+          <td class="label">ภาษาโปรแกรม</td>
+          <td class="val">Python, JavaScript, TypeScript, C, C++, SQL, HTML5, CSS3</td>
+        </tr>
+        <tr>
+          <td class="label">Backend &amp; Web</td>
+          <td class="val">FastAPI, Flask, Node.js, Express.js, React 18, Tailwind CSS, Jinja2, REST API, Prisma ORM, SQLAlchemy</td>
+        </tr>
+        <tr>
+          <td class="label">ฐานข้อมูล &amp; คลาวด์</td>
+          <td class="val">Firebase Firestore &amp; Auth, PostgreSQL (Neon), SQLite, Render, Vercel</td>
+        </tr>
+        <tr>
+          <td class="label">IT Support / เครือข่าย / DevOps</td>
+          <td class="val">Docker, Docker Compose, Git, GitHub Actions (CI/CD), Nginx, Cisco Packet Tracer, Wireshark, OWASP Threat Dragon (STRIDE), SonarQube Cloud, Postman, Newman, Pytest, Vitest, แก้ปัญหา Windows พื้นฐาน</td>
+        </tr>
+        <tr>
+          <td class="label">Embedded &amp; IoT</td>
+          <td class="val">ESP32, ESP32-C6, ESP-IDF (v5.3/5.4), Arduino IDE, FreeRTOS Queue, DHT11, LDR, NTP, HTTP POST, การสอบเทียบวงจร</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <h2 class="section-title">ผลงานและโปรเจกต์</h2>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">Food_Kub — ระบบสั่งอาหารและแยกบิล <span class="proj-role">(Backend &amp; DevOps)</span></span>
+          <span class="entry-meta">ส.ค. – พ.ย. 2569</span>
+        </div>
+        <div class="proj-sub">
+          <span>Python, FastAPI, Jinja2, Firebase Firestore, GitHub Actions, Pytest, SonarQube Cloud, Render</span>
+          <span class="proj-links"><a href="https://github.com/Ice068/Food_Kub" target="_blank">github.com/Ice068/Food_Kub</a></span>
+        </div>
+        <ul class="clean-list">
+          <li>แยกโครงสร้างระบบเป็น Backend (FastAPI) และ Frontend (Jinja2/httpx) เชื่อมต่อฐานข้อมูล Firebase Firestore พร้อม Auto-seeding และ Cloud Image Storage (29+ commits)</li>
+          <li>พัฒนาระบบแยกบิล (Split-Bill / Shared Pool), ซิงก์สถานะออเดอร์ครัว, API สร้าง PromptPay QR และจัดทำแผนภาพ STRIDE Threat Model ด้วย OWASP Threat Dragon</li>
+          <li>วาง CI/CD บน GitHub Actions รันชุดทดสอบ pytest (25+ เคส) และสแกนโค้ดด้วย SonarQube Cloud (แก้ปัญหาครบ 25 รายการ) ก่อน Deploy อัตโนมัติขึ้น Render</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">Restaurant Management System (RMS v2) <span class="proj-role">(Full-Stack Deployment &amp; QA)</span></span>
+          <span class="entry-meta">พ.ค. 2569</span>
+        </div>
+        <div class="proj-sub">
+          <span>React 18, TypeScript, Node.js 22, Express, Prisma, PostgreSQL (Neon), Vitest, Newman</span>
+          <span class="proj-links"><a href="https://github.com/Shl35/Restaurant-Management-System-Exam-2025" target="_blank">GitHub Repository</a></span>
+        </div>
+        <ul class="clean-list">
+          <li>ติดตั้งระบบจัดการร้านอาหารแบบ Full-Stack รองรับการเข้าสู่ระบบด้วย JWT และการจำกัดสิทธิ์ตามบทบาท (Admin / Waiter)</li>
+          <li>จัดทำ Test Plan และรัน Unit Test ด้วย Vitest (ผ่าน 5/5) รวมถึง API Testing ด้วย Postman/Newman (ผ่าน 21/21, 100%) ครอบคลุมการคำนวณเงินทอน สิทธิ์การใช้งาน และ SQL Injection</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">Barbershop Booking App &amp; Dockerized Web Stack <span class="proj-role">(Group 7 / Docker Labs)</span></span>
+          <span class="entry-meta">2568 – 2569</span>
+        </div>
+        <div class="proj-sub">
+          <span>Node.js, Express, Firebase, HTML/CSS/JS, Nginx, SQLite, Docker Compose</span>
+          <span class="proj-links">
+            <a href="https://github.com/Pootanapat/sdd-project-group7" target="_blank">Group 7</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/Shl35/booking-app-demo-2025" target="_blank">Docker Lab</a>
+          </span>
+        </div>
+        <ul class="clean-list">
+          <li>พัฒนาหน้า Admin Dashboard สำหรับระบบจองคิวร้านตัดผม (สรุปรายได้, อนุมัติ/ปฏิเสธคิว, ตรวจสลิปโอนเงิน และจัดการสมาชิก)</li>
+          <li>รันระบบแบบ Multi-container ด้วย Docker และ Docker Compose (Nginx, Node.js API และ SQLite volume) พร้อมทดสอบ REST API</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="row-between">
+          <span class="proj-title">ESP32 / ESP32-C6 IoT และระบบเซนเซอร์</span>
+          <span class="entry-meta">ก.ย. – ธ.ค. 2569</span>
+        </div>
+        <div class="proj-sub">
+          <span>C, ESP-IDF (v5.3/5.4), Arduino IDE, FreeRTOS Queue, Wi-Fi HTTP POST, DHT11, LDR, NTP</span>
+          <span class="proj-links">
+            <a href="https://github.com/Shl35/Week-02-SENSORS-AND-TRANSDUCERS" target="_blank">Sensors</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/Shl35/68030079-quiz1" target="_blank">ESP32 Quiz</a>
+          </span>
+        </div>
+        <ul class="clean-list">
+          <li>เขียนโปรแกรม ESP32 อ่านค่า DHT11 และ LDR พักข้อมูลใน FreeRTOS Queue แล้วส่ง JSON ผ่าน Wi-Fi HTTP POST ขึ้น Dashboard พร้อม Web Server ซิงก์เวลา NTP (UTC+7)</li>
+          <li>พัฒนาเฟิร์มแวร์ภาษา C ด้วย ESP-IDF บนบอร์ด ESP32-C6 (Serial Bring-up, ควบคุม RGB LED GPIO8) และปฏิบัติการวัดสอบเทียบวงจรแบ่งแรงดัน 5V→3V</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- CERTIFICATIONS & ACTIVITIES -->
+    <section class="section">
+      <h2 class="section-title">วุฒิบัตรและกิจกรรม</h2>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">IC3 Digital Literacy Certification — GS6 Level 3</span> (Certiport / Pearson VUE) — คะแนน 750/1000 · <a href="https://verify.certiport.com" target="_blank">verify.certiport.com</a> (46CP-XMKa)
+        </div>
+        <span class="cert-date">พ.ค. 2569</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">42 Bangkok (KMITL) — Discovery Piscine: Basic Web Development</span> — ผ่านระดับ Level 12.26 / 13.57
+        </div>
+        <span class="cert-date">มิ.ย. 2568</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">กรมพัฒนาฝีมือแรงงาน กระทรวงแรงงาน</span> — หลักสูตร Microsoft PowerPoint ระดับกลาง (3 ชั่วโมง)
+        </div>
+        <span class="cert-date">ก.ค. 2569</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <span class="cert-name">กีฬาและกิจกรรม:</span> เหรียญทอง เปตอง กีฬาคณะครุศาสตร์ฯ ชอล์กเกมส์ 2025 (Chalk Games 2025) และชื่นชอบกีฬาฟุตบอล
+        </div>
+        <span class="cert-date">2568</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>งานเสริมเพิ่มเติม: Python OOP/SOLID, Cisco Packet Tracer, Wireshark, พื้นฐาน OpenCV และ Pygame</span>
+      <span><a href="https://github.com/Shl35" target="_blank">github.com/Shl35</a></span>
+    </footer>
+  </main>
+  <script>if (window.self !== window.top) document.body.classList.add('in-iframe');</script>
+</body>
+</html>

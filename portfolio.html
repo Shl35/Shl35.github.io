@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ณภัทร รัศมี (Napat Ratsamee) — Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    body {
+      font-family: 'Leelawadee UI', 'Segoe UI', 'Tahoma', sans-serif;
+      background: #f4f4f5;
+      color: #111111;
+      line-height: 1.52;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: #111111;
+      text-decoration: underline;
+      text-decoration-color: #b4b4b8;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-color: #111111;
+    }
+
+    .no-print {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #3f3f46;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f4f4f5;
+      padding: 3px;
+      border-radius: 5px;
+    }
+
+    .tab-group a {
+      background: transparent;
+      color: #3f3f46;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-group a:hover {
+      background: #e4e4e7;
+      color: #111111;
+    }
+
+    .tab-group a.active {
+      background: #111111;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .no-print button {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #d4d4d8;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .no-print button:hover {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    body.in-iframe .no-print {
+      display: none !important;
+    }
+
+    body.in-iframe .page {
+      margin-top: 12px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 14px auto 32px;
+      background: #ffffff;
+      padding: 36px 44px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Editorial Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #222222;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .header-text h1 {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111111;
+    }
+
+    .header-text h1 span {
+      font-size: 15px;
+      font-weight: 400;
+      color: #666666;
+      margin-left: 8px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #3f3f46;
+      margin-top: 5px;
+    }
+
+    .meta-line {
+      font-size: 12.5px;
+      color: #52525b;
+      margin-top: 3px;
+    }
+
+    .contact-bar {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #333333;
+      line-height: 1.65;
+    }
+
+    .sep {
+      color: #a1a1aa;
+      margin: 0 7px;
+    }
+
+    .portrait {
+      width: 90px;
+      height: 114px;
+      border: 1px solid #d4d4d8;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #fafafa;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #111111;
+      border-bottom: 0.75px solid #d4d4d8;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      break-after: avoid;
+    }
+
+    /* Project Entries (Editorial 2-col hairline grid) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 22px;
+    }
+
+    .project-item {
+      border-bottom: 0.75px solid #e4e4e7;
+      padding-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .item-head h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.3;
+    }
+
+    .item-date {
+      font-size: 11.5px;
+      color: #666666;
+      white-space: nowrap;
+    }
+
+    .item-role {
+      font-size: 11.8px;
+      color: #52525b;
+      margin-top: 2px;
+    }
+
+    .item-stack {
+      font-size: 11.5px;
+      color: #666666;
+      margin-top: 4px;
+    }
+
+    .item-desc {
+      font-size: 12.3px;
+      color: #27272a;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .item-desc ul {
+      padding-left: 16px;
+      margin-top: 3px;
+    }
+
+    .item-desc li {
+      margin-bottom: 2.5px;
+    }
+
+    .item-links {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 11.8px;
+      color: #333333;
+    }
+
+    .note-muted {
+      font-size: 11px;
+      color: #71717a;
+      margin-left: 4px;
+    }
+
+    /* Simple Hairline Table */
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      break-inside: avoid;
+    }
+
+    .archive-table th {
+      text-align: left;
+      font-weight: 600;
+      color: #111111;
+      border-bottom: 1px solid #222222;
+      padding: 6px 8px 6px 0;
+    }
+
+    .archive-table td {
+      border-bottom: 0.75px solid #e4e4e7;
+      padding: 7px 8px 7px 0;
+      vertical-align: top;
+      color: #27272a;
+      line-height: 1.45;
+    }
+
+    .archive-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .archive-table td.link-col {
+      white-space: nowrap;
+      padding-right: 0;
+      text-align: right;
+    }
+
+    /* Certificates & Record */
+    .figure-card {
+      break-inside: avoid;
+    }
+
+    .figure-frame {
+      border: 1px solid #e4e4e7;
+      background: #fafafa;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .figure-frame.landscape {
+      aspect-ratio: 4 / 3;
+    }
+
+    .figure-frame.dsd {
+      height: 290px;
+      background: #ffffff;
+    }
+
+    .figure-frame.transcript {
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .figure-frame.transcript img {
+      width: 100%;
+      height: auto;
+      max-height: 235mm;
+      object-fit: contain;
+    }
+
+    .figure-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .figure-frame.contain img {
+      object-fit: contain;
+    }
+
+    .figure-caption {
+      margin-top: 6px;
+      font-size: 11.8px;
+      color: #3f3f46;
+      line-height: 1.42;
+    }
+
+    .figure-caption strong {
+      color: #111111;
+      font-weight: 600;
+    }
+
+    /* Plain Record Box */
+    .record-block {
+      border-top: 0.75px solid #e4e4e7;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #27272a;
+      line-height: 1.5;
+      break-inside: avoid;
+    }
+
+    .record-block h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+      margin-bottom: 12px;
+    }
+
+    .mini-table td {
+      padding: 3.5px 0;
+      border-bottom: 0.5px solid #e4e4e7;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table td.num {
+      text-align: right;
+      font-weight: 600;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 0.75px solid #e4e4e7;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #666666;
+    }
+
+    .page-break {
+      break-before: page;
+    }
+
+    @media screen and (max-width: 720px) {
+      .page {
+        padding: 20px;
+      }
+      .header {
+        flex-direction: column-reverse;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .section {
+        margin-top: 18px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 18px;
+      }
+      .figure-frame.dsd {
+        height: 245px;
+      }
+      .header {
+        padding-bottom: 12px;
+      }
+      .portrait {
+        width: 82px;
+        height: 104px;
+      }
+      .figure-frame.transcript img {
+        max-height: 232mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <nav class="tab-group" aria-label="สลับเอกสาร">
+      <a href="resume_th.html">เรซูเม่ (ไทย)</a>
+      <a href="resume_en.html">Resume (EN)</a>
+      <a href="portfolio.html" class="active">รวมผลงาน (Portfolio)</a>
+    </nav>
+    <button onclick="window.print()">พิมพ์ / Save PDF</button>
+  </div>
+
+  <main class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-text">
+        <h1>นายณภัทร รัศมี <span>Napat Ratsamee</span></h1>
+        <div class="subtitle">ครุศาสตร์อุตสาหกรรมและเทคโนโลยีบัณฑิต สาขาวิชาเทคโนโลยีคอมพิวเตอร์ — สจล. (KMITL)</div>
+        <div class="meta-line">จบชั้นปีที่ 2 กำลังจะขึ้นชั้นปีที่ 3 &nbsp;·&nbsp; GPAX 3.29 / 4.00 &nbsp;·&nbsp; ฝึกงานช่วง 9–10 เม.ย. – ต้น มิ.ย. 2570 (~2 เดือน)</div>
+        <div class="contact-bar">
+          <a href="tel:0634515137">063-451-5137</a>
+          <span class="sep">|</span>
+          <a href="mailto:napat6184@gmail.com">napat6184@gmail.com</a>
+          <span class="sep">|</span>
+          <a href="mailto:68030079@kmitl.ac.th">68030079@kmitl.ac.th</a><br />
+          สจล. (ลาดกระบัง), กรุงเทพฯ
+          <span class="sep">|</span>
+          <a href="https://github.com/Shl35" target="_blank">github.com/Shl35</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/profile.jpg" alt="นายณภัทร รัศมี" />
+      </div>
+    </header>
+
+    <!-- SELECTED PROJECTS -->
+    <section class="section">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="grid-2">
+        <article class="project-item">
+          <div class="item-head">
+            <h3>Food_Kub — ระบบสั่งอาหารและแยกบิล</h3>
+            <span class="item-date">Aug–Nov 2026</span>
+          </div>
+          <div class="item-role">Backend &amp; DevOps (29+ commits)</div>
+          <div class="item-stack">Python · FastAPI · Jinja2 · Firebase Firestore · GitHub Actions · Pytest · SonarQube Cloud · Render</div>
+          <div class="item-desc">
+            <ul>
+              <li>แยกโครงสร้าง Client–Server (<code>blackend_py</code> + <code>front_py</code>) เชื่อม Firebase Firestore พร้อม Auto-seeding และ Cloud Image Storage</li>
+              <li>ทำระบบแยกบิล (Split-Bill / Shared Pool), ซิงก์ออเดอร์ครัว, API PromptPay QR และแผนภาพ STRIDE Threat Model</li>
+              <li>วาง GitHub Actions CI/CD รัน pytest 25+ เคส แก้ปัญหาจาก SonarQube Cloud ครบ 25 รายการ และ Deploy ขึ้น Render</li>
+            </ul>
+          </div>
+          <div class="item-links">
+            <a href="https://github.com/Ice068/Food_Kub" target="_blank">GitHub ↗</a>
+            <span class="sep">|</span>
+            <a href="https://food-kub.onrender.com/?table=1" target="_blank">Live Demo ↗</a>
+            <span class="note-muted">(Render Free Tier · รอเซิร์ฟเวอร์ตื่น ~30 วินาที)</span>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="item-head">
+            <h3>Restaurant Management System (RMS v2)</h3>
+            <span class="item-date">May 2026</span>
+          </div>
+          <div class="item-role">Full-Stack Deployment &amp; QA Testing</div>
+          <div class="item-stack">React 18 · TypeScript · Node.js 22 · Express · Prisma · PostgreSQL · Vitest · Newman</div>
+          <div class="item-desc">
+            <ul>
+              <li>ติดตั้งระบบจัดการร้านอาหาร (เมนู ออเดอร์ ชำระเงิน รายงานยอดขาย) รองรับ JWT Auth และสิทธิ์ Admin/Waiter</li>
+              <li>จัดทำ Test Plan และวิเคราะห์ความเสี่ยงทางธุรกิจ (P1/P2)</li>
+              <li>รัน Unit Test ด้วย Vitest (5/5 ผ่าน) และ API Testing ด้วย Postman/Newman (21/21 ผ่าน 100%) รวมตรวจ SQL Injection</li>
+            </ul>
+          </div>
+          <div class="item-links">
+            <a href="https://github.com/Shl35/Restaurant-Management-System-Exam-2025" target="_blank">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="item-head">
+            <h3>Barbershop Booking App (Group 7)</h3>
+            <span class="item-date">2026</span>
+          </div>
+          <div class="item-role">Admin Dashboard Developer</div>
+          <div class="item-stack">HTML · CSS · JavaScript · Node.js · Express · Firebase Auth &amp; Firestore</div>
+          <div class="item-desc">
+            ระบบจองคิวร้านตัดผมออนไลน์ รับผิดชอบพัฒนาส่วน Admin Dashboard สำหรับสรุปรายได้ อนุมัติ/ปฏิเสธคิว ตรวจสอบสลิปโอนเงิน และจัดการสมาชิก พร้อมจัดทำแผนภาพ System Architecture, Use Case และ ER Diagram
+          </div>
+          <div class="item-links">
+            <a href="https://github.com/Pootanapat/sdd-project-group7" target="_blank">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="item-head">
+            <h3>Dockerized Booking App &amp; Lab Stack</h3>
+            <span class="item-date">2026</span>
+          </div>
+          <div class="item-role">Containerization &amp; Deployment Labs</div>
+          <div class="item-stack">Docker · Docker Compose · Nginx · Node.js · SQLite</div>
+          <div class="item-desc">
+            ตั้งค่า Multi-container สำหรับเว็บแอปจองห้องพัก โดยแยก Frontend (Nginx) และ Backend API (Node.js) พร้อมกำหนด Persistent Volume สำหรับฐานข้อมูล SQLite และการสื่อสารผ่าน Docker Network
+          </div>
+          <div class="item-links">
+            <a href="https://github.com/Shl35/booking-app-demo-2025" target="_blank">booking-app-demo ↗</a>
+            <span class="sep">|</span>
+            <a href="https://github.com/Shl35/Docker-LabSheet-2025" target="_blank">Docker-LabSheet ↗</a>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="item-head">
+            <h3>ESP32 IoT Dashboard &amp; NTP Web Server</h3>
+            <span class="item-date">Sep–Oct 2026</span>
+          </div>
+          <div class="item-role">Embedded / IoT Developer</div>
+          <div class="item-stack">ESP32 · C / Arduino · FreeRTOS Queue · DHT11 · LDR · HTTP POST · NTP</div>
+          <div class="item-desc">
+            <ul>
+              <li>อ่านค่าอุณหภูมิ ความชื้น (DHT11) และแสง (LDR) พักข้อมูลใน FreeRTOS Queue แล้วส่ง JSON ผ่าน Wi-Fi HTTP POST ขึ้น Dashboard</li>
+              <li>พัฒนา ESP32 Wi-Fi Web Server แสดงสถานะและดึงเวลาไทย (UTC+7) จาก NTP Server อัปเดตทุก 1 วินาที</li>
+            </ul>
+          </div>
+          <div class="item-links">
+            <a href="https://github.com/Shl35/68030079-quiz1" target="_blank">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="item-head">
+            <h3>ESP32-C6 ESP-IDF &amp; Sensor Metrology</h3>
+            <span class="item-date">Dec 2026</span>
+          </div>
+          <div class="item-role">วิชา 03376130 Sensors and Transducers (สจล.)</div>
+          <div class="item-stack">ESP32-C6 · ESP-IDF v5.3/5.4 · C · Multimeter · Git PR Workflow</div>
+          <div class="item-desc">
+            <ul>
+              <li>คอมไพล์และแฟลชเฟิร์มแวร์ภาษา C ด้วย ESP-IDF สำหรับ ESP32-C6 (Serial Monitor Bring-up และควบคุม RGB LED GPIO8)</li>
+              <li>วัดและวิเคราะห์ความคลาดเคลื่อนวงจรแบ่งแรงดัน 5V→3V เทียบค่าตัวต้านทานจริง 2.2kΩ–3.9MΩ</li>
+            </ul>
+          </div>
+          <div class="item-links">
+            <a href="https://github.com/Shl35/Week-02-SENSORS-AND-TRANSDUCERS" target="_blank">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ADDITIONAL REPOS & LABS -->
+    <section class="section">
+      <h2 class="section-title">Additional Repositories &amp; Coursework</h2>
+      <table class="archive-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">Repository / หัวข้อ</th>
+            <th style="width: 24%;">เทคโนโลยี</th>
+            <th>รายละเอียด</th>
+            <th style="width: 12%; text-align: right;">ลิงก์</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>REST API Lab</td>
+            <td>Node.js, Python, Postman</td>
+            <td>ฝึกสร้างและเรียกใช้งาน RESTful Endpoints พร้อมบันทึกผลทดสอบ</td>
+            <td class="link-col"><a href="https://github.com/Shl35/Software-Design-and-Development-REST-API" target="_blank">GitHub ↗</a></td>
+          </tr>
+          <tr>
+            <td>Swagger &amp; Newman Testing Lab</td>
+            <td>Swagger, Newman, Node.js</td>
+            <td>ทดสอบ API แบบอัตโนมัติและสร้างรายงาน HTML Test Report</td>
+            <td class="link-col"><a href="https://github.com/Shl35/Software-Design-and-Development-SoftwareTestingLab-swagger-newman-2025" target="_blank">GitHub ↗</a></td>
+          </tr>
+          <tr>
+            <td>Task Management System</td>
+            <td>Python, OOP, SRP</td>
+            <td>เปรียบเทียบโครงสร้างโค้ด Procedural, OOP และ Single Responsibility Principle</td>
+            <td class="link-col"><a href="https://github.com/Shl35/task_management_system" target="_blank">GitHub ↗</a></td>
+          </tr>
+          <tr>
+            <td>Employee System</td>
+            <td>Python, Git Workflow</td>
+            <td>โปรแกรมจัดการข้อมูลพนักงาน พร้อมฝึกแยก Branch และแก้ Merge Conflict</td>
+            <td class="link-col"><a href="https://github.com/Shl35/employee-system" target="_blank">GitHub ↗</a></td>
+          </tr>
+          <tr>
+            <td>HTML / CSS / JavaScript Labs</td>
+            <td>HTML5, CSS3, JavaScript</td>
+            <td>ชุดแบบฝึกหัดพัฒนาหน้าเว็บพื้นฐาน จัด Layout และ DOM Manipulation</td>
+            <td class="link-col">
+              <a href="https://github.com/Shl35/Software-Design-and-Development-JavaScript" target="_blank">JS ↗</a>
+              <span class="sep">·</span>
+              <a href="https://github.com/Shl35/Software-Design-and-Development-CSS" target="_blank">CSS ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>Computer Networks Labs</td>
+            <td>Cisco Packet Tracer, Wireshark</td>
+            <td>ออกแบบ Topology, ตั้งค่า Switch/Router, Wildcard Mask, ทดสอบ Ping และวิเคราะห์ Packet</td>
+            <td class="link-col" style="color:#666666;">Coursework</td>
+          </tr>
+          <tr>
+            <td>Early Projects (มัธยมปลาย)</td>
+            <td>Python, OpenCV, Pygame, IPST 4.0</td>
+            <td>โปรแกรมตรวจจับใบหน้า/นิ้วมือ, เกม 2D ด้วย Pygame, จัดการเกรด Excel และหุ่นยนต์เซนเซอร์</td>
+            <td class="link-col" style="color:#666666;">Foundation</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ACTIVITIES (fits cleanly with Additional Repos on Page 2) -->
+    <section class="section" style="margin-top: 26px;">
+      <h2 class="section-title">Activities &amp; Interests</h2>
+      <div class="grid-2">
+        <figure class="figure-card">
+          <div class="figure-frame landscape">
+            <img src="assets/medal_chalkgames.jpg" alt="เหรียญทองกีฬาเปตอง ชอล์กเกมส์ 2025" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>เหรียญทอง กีฬาเปตอง — ชอล์กเกมส์ 2025</strong><br />
+            การแข่งขันกีฬาภายในคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สจล.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-frame landscape">
+            <img src="assets/activity_football.jpg" alt="กิจกรรมฟุตบอล" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>กีฬาฟุตบอลและการทำงานเป็นทีม</strong><br />
+            กิจกรรมยามว่างที่ฝึกการสื่อสาร การทำงานเป็นทีม และการปรับตัวร่วมกับผู้อื่น
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES & ACADEMIC RECORD (Page 3) -->
+    <section class="section page-break">
+      <h2 class="section-title">Certificates &amp; Academic Record</h2>
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <figure class="figure-card">
+          <div class="figure-frame landscape contain">
+            <img src="assets/cert_ic3.png" alt="IC3 Digital Literacy GS6 Level 3 Certificate" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>IC3 Digital Literacy — GS6 Level 3</strong> (May 9, 2026) · คะแนนรวม 750/1000<br />
+            ตรวจสอบได้ที่ <a href="https://verify.certiport.com" target="_blank">verify.certiport.com ↗</a> (รหัส: 46CP-XMKa)
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-frame landscape contain">
+            <img src="assets/cert_42bangkok.jpg" alt="42 Bangkok Discovery Piscine Certificate" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>42 Bangkok (KMITL) — Discovery Piscine</strong> (June 23, 2025)<br />
+            Basic Web Development · ระดับ Level 12.26 / 13.57
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="grid-2">
+        <figure class="figure-card">
+          <div class="figure-frame dsd contain">
+            <img src="assets/cert_dsd.png" alt="วุฒิบัตรกรมพัฒนาฝีมือแรงงาน" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>กรมพัฒนาฝีมือแรงงาน กระทรวงแรงงาน</strong> (14 ก.ค. 2569)<br />
+            หลักสูตร Microsoft PowerPoint ระดับกลาง (3 ชั่วโมง)
+          </figcaption>
+        </figure>
+
+        <div class="record-block">
+          <h3>Academic Progression (KMITL · 64 Credits)</h3>
+          <table class="mini-table">
+            <tr>
+              <td>ปี 1 เทอม 1 (2025–2026)</td>
+              <td class="num">GPS 3.07 &nbsp;|&nbsp; GPA 3.07</td>
+            </tr>
+            <tr>
+              <td>ปี 1 เทอม 2 (2025–2026)</td>
+              <td class="num">GPS 3.33 &nbsp;|&nbsp; GPA 3.19</td>
+            </tr>
+            <tr>
+              <td>ปี 2 เทอม 1 (2026–2027)</td>
+              <td class="num">GPS 3.50 &nbsp;|&nbsp; GPAX 3.29</td>
+            </tr>
+          </table>
+
+          <h3>IC3 GS6 Level 3 — Score Breakdown</h3>
+          <table class="mini-table">
+            <tr><td>Communication</td><td class="num">92%</td></tr>
+            <tr><td>Technology Basics</td><td class="num">86%</td></tr>
+            <tr><td>Collaboration</td><td class="num">75%</td></tr>
+            <tr><td>Information Management</td><td class="num">69%</td></tr>
+            <tr><td>Safety and Security</td><td class="num">69%</td></tr>
+            <tr><td>Digital Citizenship</td><td class="num">55%</td></tr>
+            <tr><td>Content Creation</td><td class="num">54%</td></tr>
+          </table>
+          <div style="font-size:11.3px; color:#52525b;">
+            เกณฑ์ผ่าน 700 / 1000 · ผลคะแนนที่ได้ 750 / 1000 (ผ่าน)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNOFFICIAL TRANSCRIPT (Page 4) -->
+    <section class="section page-break" style="margin-top: 0;">
+      <h2 class="section-title">Unofficial Transcript (KMITL)</h2>
+      <figure class="figure-card">
+        <div class="figure-frame transcript">
+          <img src="assets/transcript.png" alt="Unofficial Transcript — Mr. Napat Ratsamee (KMITL)" />
+        </div>
+        <figcaption class="figure-caption">
+          <strong>Unofficial Transcript — KMITL</strong> (GPAX 3.29 / 64 Credits · Date Issued: Dec 25, 2026)
+        </figcaption>
+      </figure>
+    </section>
+
+    <footer class="footer">
+      <span>นายณภัทร รัศมี (Napat Ratsamee)</span>
+      <span>
+        <a href="mailto:napat6184@gmail.com">napat6184@gmail.com</a>
+        <span class="sep">|</span>
+        <a href="mailto:68030079@kmitl.ac.th">68030079@kmitl.ac.th</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/Shl35" target="_blank">github.com/Shl35</a>
+        <span class="sep">|</span>
+        <a href="https://shl35.github.io" target="_blank">shl35.github.io</a>
+      </span>
+    </footer>
+  </main>
+  <script>if (window.self !== window.top) document.body.classList.add('in-iframe');</script>
+</body>
+</html>
